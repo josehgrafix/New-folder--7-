@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>upload video</title>
+</head>
+<body>
+    <div>
+        <video id="icon" width="550px" height="300px" controls>
+            
+        </video>
+        <input type="file" id="btn-video" accept="video/*">
+    </div>
+    <script>
+        let btn=document.getElementById("btn-video")
+        let video=document.getElementById("icon")
+        btn.addEventListener("change",function(){
+            let files=this.files[0]
+            let ob=URL.createObjectURL(files)
+            video.src=ob
+            video.play()
+        })
+    </script>
+</body>
+</html>
